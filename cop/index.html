@@ -108,6 +108,10 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);height:100vh
 #temporal-bar input[type=range]{flex:1;accent-color:var(--accent);cursor:pointer}
 #temporal-bar .t-val{font-size:11px;color:var(--accent);min-width:90px;text-align:center;letter-spacing:1px;font-weight:bold}
 
+#eq-toast{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:900;display:none;max-width:90%;background:var(--bg2);border:1px solid var(--danger);border-left:4px solid var(--danger);color:var(--text);font-size:12px;letter-spacing:1px;line-height:1.5;padding:8px 30px 8px 12px;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.6)}
+#eq-toast.on{display:block}
+#eq-toast b{color:var(--danger)}
+#eq-toast .x{position:absolute;right:9px;top:6px;color:var(--dim);font-size:14px}
 .err{color:var(--danger);font-size:11px;padding:10px;text-align:center;line-height:1.8}
 ::-webkit-scrollbar{width:4px}
 ::-webkit-scrollbar-track{background:var(--bg)}
@@ -202,7 +206,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);height:100vh
       <span class="label">AIR PICTURE // ADS-B</span>
       <span id="ac-count">-- CONTACTS</span>
     </div>
-    <div id="map-wrap"><div id="map"></div></div>
+    <div id="map-wrap"><div id="map"></div><div id="eq-toast"></div></div>
     <div id="temporal-bar">
       <span class="t-end">◀ 14 DAYS AGO</span>
       <input type="range" id="time-slider" min="2" max="14" value="14" step="1" oninput="updateTemporal(this.value)">
@@ -234,6 +238,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);height:100vh
           <button class="tb ov-on" id="btn-aircraft" onclick="toggleOverlay('aircraft')">◉ AIRCRAFT</button>
           <button class="tb"       id="btn-radar"    onclick="toggleOverlay('radar')">◉ WX RADAR</button>
           <button class="tb"       id="btn-events"   onclick="toggleOverlay('events')">◉ EVENTS</button>
+          <button class="tb"       id="btn-quakes"   onclick="toggleOverlay('quakes')" title="USGS earthquakes M2.5+ (24 h) with alerts">◉ QUAKES</button>
           <button class="tb"       id="btn-iss"      onclick="toggleOverlay('iss')">◉ SPACE</button>
           <button class="tb"       id="btn-aurora"   onclick="toggleOverlay('aurora')">◉ AURORA</button>
         </div>
@@ -261,6 +266,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);height:100vh
   <div>MKT <span id="sb-mkt">--</span></div>
   <div>FEED <span id="sb-nw">--</span></div>
   <div>RADIUS <span id="sb-r">50 NM</span></div>
+  <div>EQ <span id="sb-eq">--</span></div>
   <div>Z <span id="sb-zulu">--:-- Z</span></div>
   <div class="sb-brand">GREGENTIC.COM // v1.1</div>
 </div>
@@ -360,8 +366,8 @@ const STYLES={
   street:  {url:'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'}
 };
 
-let map,baseLayer,acLayer,radarLayer,eventsLayer,issLayer,auroraLayer,radiusCircle;
-let overlays={radar:false,aircraft:true,events:false,iss:false,aurora:false};
+let map,baseLayer,acLayer,radarLayer,eventsLayer,issLayer,auroraLayer,quakesLayer,radiusCircle;
+let overlays={radar:false,aircraft:true,events:false,quakes:false,iss:false,aurora:false};
 let issInterval=null;
 const acHistory=new Map(); // icao → [{lat,lon}], capped at AC_HIST_MAX entries
 const AC_HIST_MAX=20;      // 20 × 30 s = ~10 min of trail per aircraft
@@ -396,6 +402,8 @@ function initMap(){
   acLayer=L.layerGroup().addTo(map);
   eventsLayer=null; auroraLayer=L.layerGroup();
   issLayer=L.layerGroup();
+  quakesLayer=L.layerGroup();
+  if(overlays.quakes){quakesLayer.addTo(map);if(lastQuakes) drawQuakes(lastQuakes);}
 
   // Custom map controls — Home and Refresh next to zoom buttons
   const makeCtrl = (html, title, onClick) => L.Control.extend({
@@ -443,6 +451,13 @@ function toggleOverlay(name){
   if(name==='radar'){overlays.radar?initRadar():(radarLayer&&(map.removeLayer(radarLayer),radarLayer=null));}
   if(name==='aircraft'){overlays.aircraft?acLayer.addTo(map):map.removeLayer(acLayer);}
   if(name==='events'){overlays.events?fetchEvents():(eventsLayer&&(map.removeLayer(eventsLayer),eventsLayer=null));}
+  if(name==='quakes'){
+    if(overlays.quakes){
+      // Ask once, on this click (browsers require a user gesture); alerts still show in-page if declined
+      if('Notification' in window&&Notification.permission==='default') Notification.requestPermission().catch(()=>{});
+      startQuakes();
+    }else stopQuakes();
+  }
   if(name==='iss'){
     if(overlays.iss){issLayer.addTo(map);fetchISS();issInterval=setInterval(fetchISS,10000);}
     else{map.removeLayer(issLayer);issLayer.clearLayers();clearInterval(issInterval);}
@@ -875,6 +890,130 @@ async function fetchEvents(){
   }catch(e){console.warn('EONET:',e);}
 }
 
+// ── USGS EARTHQUAKES ───────────────────────────────────
+// Map layer + alerts. Alerts fire while this page is open (any tab):
+// a new quake ≥ EQ_NEAR_MAG within EQ_NEAR_KM of home, or ≥ EQ_GLOBAL_MAG anywhere.
+const EQ_FEED='2.5_day';            // USGS summary feed: M2.5+ in the past 24 h
+const EQ_NEAR_KM=300, EQ_NEAR_MAG=2.5, EQ_GLOBAL_MAG=6.0;
+const EQ_ALERT_WINDOW_H=6;          // don't alert on quakes older than this (first load / reopen)
+const EQ_POLL_MS=120000;
+let quakeInterval=null, lastQuakes=null, eqToastTimer=null;
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function kmBetween(a1,o1,a2,o2){
+  const R=6371,r=Math.PI/180,dA=(a2-a1)*r,dO=(o2-o1)*r;
+  const h=Math.sin(dA/2)**2+Math.cos(a1*r)*Math.cos(a2*r)*Math.sin(dO/2)**2;
+  return 2*R*Math.asin(Math.sqrt(h));
+}
+function eqColor(m){return m>=6?'#d946ef':m>=5?'#ef4444':m>=4?'#f97316':'#facc15';}
+
+async function loadQuakes(){
+  try{
+    const r=await fetch(`${WORKER_URL}/quakes?feed=${EQ_FEED}`,{signal:AbortSignal.timeout(10000)});
+    if(!r.ok) throw new Error(`Worker HTTP ${r.status}`);
+    const d=await r.json();
+    if(!Array.isArray(d.quakes)) throw new Error('bad payload');
+    return d.quakes;
+  }catch(e){
+    // Fallback: USGS feeds are CORS-enabled, so the browser can go direct
+    console.warn('Quakes: worker unavailable, using USGS direct —',e.message);
+    const r=await fetch(`https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/${EQ_FEED}.geojson`);
+    if(!r.ok) throw new Error(`USGS HTTP ${r.status}`);
+    const d=await r.json();
+    return (d.features||[]).filter(f=>f.geometry?.coordinates&&f.properties?.mag!=null).map(f=>{
+      const p=f.properties,[lon,lat,depth]=f.geometry.coordinates;
+      return {id:f.id,mag:p.mag,place:p.place||p.title||'',time:p.time,lat,lon,depth,url:p.url,tsunami:p.tsunami===1,alert:p.alert||null,sig:p.sig??null,type:p.type};
+    });
+  }
+}
+
+async function fetchQuakes(){
+  try{
+    const q=await loadQuakes();
+    lastQuakes=q;
+    drawQuakes(q);
+    const max=q.reduce((m,e)=>Math.max(m,e.mag),0);
+    document.getElementById('sb-eq').textContent=q.length?`${q.length} · M${max.toFixed(1)} MAX`:'0';
+    checkQuakeAlerts(q);
+  }catch(e){
+    console.warn('Quakes:',e);
+    document.getElementById('sb-eq').textContent='ERR';
+  }
+}
+
+function drawQuakes(q){
+  if(!quakesLayer) return;
+  quakesLayer.clearLayers();
+  const now=Date.now();
+  [...q].sort((a,b)=>a.mag-b.mag).forEach(e=>{   // biggest drawn last = on top
+    const col=eqColor(e.mag), ageH=(now-e.time)/3600e3;
+    const km=kmBetween(cfg.lat,cfg.lon,e.lat,e.lon);
+    const m=L.circleMarker([e.lat,e.lon],{
+      radius:Math.max(4,3+(e.mag-2)*3),color:ageH<1?'#ffffff':col,weight:ageH<1?2:1,
+      fillColor:col,fillOpacity:ageH<1?.85:ageH<6?.6:.35
+    }).bindTooltip(
+      `<b style="color:${col}">M${e.mag.toFixed(1)}</b> ${esc(e.place)}<br>`+
+      `${ago(e.time)} ago · ${new Date(e.time).toISOString().slice(11,16)} Z · depth ${Math.round(e.depth)} km<br>`+
+      `${Math.round(km).toLocaleString()} km from ${esc(cfg.loc)}`+
+      (e.tsunami?'<br><b style="color:#38bdf8">TSUNAMI FLAG</b>':'')+
+      (e.alert?`<br>PAGER: <b>${esc(e.alert.toUpperCase())}</b>`:'')
+    );
+    if(e.url) m.on('click',()=>window.open(e.url,'_blank'));
+    m.addTo(quakesLayer);
+  });
+}
+
+function checkQuakeAlerts(q){
+  let seen;
+  try{seen=new Set(JSON.parse(localStorage.getItem('grg-eq-seen')||'[]'));}catch(e){seen=new Set();}
+  const cutoff=Date.now()-EQ_ALERT_WINDOW_H*3600e3, hits=[];
+  q.forEach(e=>{
+    if(seen.has(e.id)) return;
+    seen.add(e.id);
+    if(e.time<cutoff) return;
+    const km=kmBetween(cfg.lat,cfg.lon,e.lat,e.lon);
+    if((km<=EQ_NEAR_KM&&e.mag>=EQ_NEAR_MAG)||e.mag>=EQ_GLOBAL_MAG) hits.push({...e,km});
+  });
+  try{localStorage.setItem('grg-eq-seen',JSON.stringify([...seen].slice(-400)));}catch(e){}
+  if(!hits.length) return;
+  hits.sort((a,b)=>b.mag-a.mag);
+  showQuakeToast(hits[0],hits.length-1);
+  if('Notification' in window&&Notification.permission==='granted'){
+    hits.slice(0,3).forEach(e=>{
+      try{
+        const n=new Notification(`QUAKE M${e.mag.toFixed(1)}`,{body:`${e.place}\n${Math.round(e.km).toLocaleString()} km from ${cfg.loc}`,tag:'grg-eq-'+e.id});
+        n.onclick=()=>{window.focus();map&&map.flyTo([e.lat,e.lon],7,{duration:1});n.close();};
+      }catch(err){}
+    });
+  }
+}
+
+function showQuakeToast(e,more){
+  const t=document.getElementById('eq-toast');
+  t.innerHTML=`<b>⚠ QUAKE M${e.mag.toFixed(1)}</b> ${esc(e.place)} · ${Math.round(e.km).toLocaleString()} km from ${esc(cfg.loc)}`+
+    (more>0?` <span style="color:var(--dim)">(+${more} more)</span>`:'')+`<span class="x" title="Dismiss">✕</span>`;
+  t.onclick=ev=>{
+    t.classList.remove('on');
+    if(!ev.target.classList.contains('x')&&map) map.flyTo([e.lat,e.lon],7,{duration:1});
+  };
+  t.classList.add('on');
+  clearTimeout(eqToastTimer);
+  eqToastTimer=setTimeout(()=>t.classList.remove('on'),60000);
+}
+
+function startQuakes(){
+  if(quakesLayer&&map) quakesLayer.addTo(map);
+  fetchQuakes();
+  clearInterval(quakeInterval);
+  quakeInterval=setInterval(fetchQuakes,EQ_POLL_MS);
+}
+function stopQuakes(){
+  clearInterval(quakeInterval);quakeInterval=null;
+  if(quakesLayer){quakesLayer.clearLayers();map&&map.removeLayer(quakesLayer);}
+  document.getElementById('sb-eq').textContent='--';
+  document.getElementById('eq-toast').classList.remove('on');
+}
+
 // ── UTILS ──────────────────────────────────────────────
 function ago(d){const m=Math.floor((Date.now()-d)/60000);if(m<1)return'now';if(m<60)return m+'m';if(m<1440)return Math.floor(m/60)+'h';return Math.floor(m/1440)+'d';}
 function ftm(){return new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:false});}
@@ -917,6 +1056,8 @@ try{
   currentStyle='dark';cfg.lat=39.1157;cfg.lon=-77.5636;
   try{initMap();}catch(e2){console.error('GREGENTIC: map unavailable',e2);}
 }
+// Restore QUAKES if it was left on (keeps alerts running across reloads)
+if(overlays.quakes){document.getElementById('btn-quakes').classList.add('ov-on');startQuakes();}
 // Feeds always start regardless of map state
 fetchWX();fetchADSB();fetchNews();fetchTrending();fetchMarkets();
 setInterval(fetchADSB,30000);

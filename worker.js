@@ -8,7 +8,17 @@
  *   GET /markets → Yahoo Finance: S&P 500, Brent Crude, 30Y Treasury (^TYX)
  *   GET /news    → RSS feed proxy
  *   GET /history → 1y weekly closes (S&P, 10Y, 30Y, 13W bill, Brent, BTC, VIX) for /mhc
+ *   GET /quakes  → USGS real-time earthquakes, trimmed (?feed=2.5_day default; see QUAKE_FEEDS)
  */
+
+// USGS summary feeds we allow through (feed name = <magnitude>_<window>)
+const QUAKE_FEEDS = [
+  'significant_day', 'significant_week', 'significant_month',
+  '4.5_day', '4.5_week', '4.5_month',
+  '2.5_hour', '2.5_day', '2.5_week',
+  '1.0_hour', '1.0_day',
+  'all_hour', 'all_day',
+];
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -24,7 +34,41 @@ export default {
 
     // ── Health check ────────────────────────────────────
     if (path === '/') {
-      return json({ status: 'GREGENTIC DATA WORKER', version: '4.1', ts: Date.now() });
+      return json({ status: 'GREGENTIC DATA WORKER', version: '4.2', ts: Date.now() });
+    }
+
+    // ── Quakes: USGS real-time GeoJSON, trimmed + edge-cached ─
+    if (path === '/quakes') {
+      const req = url.searchParams.get('feed');
+      const feed = QUAKE_FEEDS.includes(req) ? req : '2.5_day';
+      const cache = caches.default;
+      const ck = new Request(`https://cache.gregentic/quakes-${feed}`);
+      const hit = await cache.match(ck);
+      if (hit) return hit;
+      try {
+        const r = await fetch(
+          `https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/${feed}.geojson`,
+          { headers: { 'User-Agent': 'gregentic/4.2' }, signal: AbortSignal.timeout(8000) }
+        );
+        if (!r.ok) throw new Error(`USGS HTTP ${r.status}`);
+        const d = await r.json();
+        const quakes = (d.features || [])
+          .filter(f => f.geometry?.coordinates && f.properties?.mag != null)
+          .map(f => {
+            const p = f.properties, [lon, lat, depth] = f.geometry.coordinates;
+            return {
+              id: f.id, mag: p.mag, place: p.place || p.title || '', time: p.time,
+              lat, lon, depth, url: p.url, tsunami: p.tsunami === 1,
+              alert: p.alert || null, sig: p.sig ?? null, type: p.type,
+            };
+          });
+        const body = JSON.stringify({ feed, generated: d.metadata?.generated ?? Date.now(), count: quakes.length, quakes });
+        const resp = new Response(body, { headers: { ...CORS, 'Cache-Control': 'public, max-age=60' } });
+        ctx.waitUntil(cache.put(ck, resp.clone()));
+        return resp;
+      } catch (e) {
+        return json({ error: e.message, quakes: [] }, 502);
+      }
     }
 
     // ── ADS-B: concurrent adsb.lol + OpenSky, edge-cached ─
