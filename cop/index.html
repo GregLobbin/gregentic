@@ -925,7 +925,10 @@ function slugTitle(u){
       .map(x=>decodeURIComponent(x).replace(/\.(s?html?|php|aspx?|cms|ece)$/i,''));
     let best=[];
     for(const sg of segs){
-      const w=sg.split(/[-_+]+/).filter(x=>x&&!/^\d+$/.test(x)&&!/^[a-z]{0,2}\d{5,}$/i.test(x)&&!/^[0-9a-f]{10,}$/i.test(x));
+      const w=sg.split(/[-_+.]+/)
+        .filter(x=>x&&!/^\d+$/.test(x)&&!/^[a-z]{0,2}\d{5,}$/i.test(x)&&!/^[0-9a-f]{10,}$/i.test(x))
+        .map(x=>x.replace(/^\d{5,}(?=[a-z])/i,'').replace(/(?<=[a-z]{2})\d{5,}$/i,''))   // ids glued to words
+        .filter(Boolean);
       if(w.length>best.length) best=w;
     }
     if(best.length<3) return null;
