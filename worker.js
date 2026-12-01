@@ -9,6 +9,8 @@
  *   GET /news    → RSS feed proxy
  *   GET /history → 1y weekly closes (S&P, 10Y, 30Y, 13W bill, Brent, BTC, VIX) for /mhc
  *   GET /quakes  → USGS real-time earthquakes, trimmed (?feed=2.5_day default; see QUAKE_FEEDS)
+ *   GET /gdelt   → GDELT 2.0 Events 15-min export zip, passed through unparsed
+ *                  (?n=0 latest … ?n=7 = 105 min earlier); the browser unzips + filters
  */
 
 // USGS summary feeds we allow through (feed name = <magnitude>_<window>)
@@ -34,7 +36,50 @@ export default {
 
     // ── Health check ────────────────────────────────────
     if (path === '/') {
-      return json({ status: 'GREGENTIC DATA WORKER', version: '4.2', ts: Date.now() });
+      return json({ status: 'GREGENTIC DATA WORKER', version: '4.3', ts: Date.now() });
+    }
+
+    // ── GDELT: 15-min Events export, edge-cached pass-through ─
+    // Kept as raw bytes on purpose: unzip/parse happens in the browser, so the
+    // Worker spends ~no CPU (stays well inside the free-plan CPU limit).
+    if (path === '/gdelt') {
+      const n = Math.min(Math.max(parseInt(url.searchParams.get('n') || '0', 10) || 0, 0), 7);
+      const cache = caches.default;
+      try {
+        // Latest stamp from lastupdate.txt (cached 2 min)
+        const luKey = new Request('https://cache.gregentic/gdelt-lastupdate');
+        let lu = await cache.match(luKey);
+        if (!lu) {
+          const r = await fetch('https://data.gdeltproject.org/gdeltv2/lastupdate.txt', { signal: AbortSignal.timeout(6000) });
+          if (!r.ok) throw new Error(`GDELT lastupdate HTTP ${r.status}`);
+          lu = new Response(await r.text(), { headers: { 'Cache-Control': 'public, max-age=120' } });
+          ctx.waitUntil(cache.put(luKey, lu.clone()));
+        }
+        const m = (await lu.text()).match(/(\d{14})\.export\.CSV\.zip/);
+        if (!m) throw new Error('GDELT lastupdate unparseable');
+        const s = m[1];
+        const t0 = Date.UTC(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8), +s.slice(8, 10), +s.slice(10, 12));
+        const stamp = new Date(t0 - n * 15 * 60000).toISOString().replace(/\D/g, '').slice(0, 14);
+
+        const zKey = new Request(`https://cache.gregentic/gdelt-${stamp}`);
+        const hit = await cache.match(zKey);
+        if (hit) return hit;
+        const z = await fetch(`https://data.gdeltproject.org/gdeltv2/${stamp}.export.CSV.zip`, { signal: AbortSignal.timeout(8000) });
+        if (!z.ok) throw new Error(`GDELT export ${stamp} HTTP ${z.status}`);
+        const resp = new Response(z.body, {
+          headers: {
+            ...CORS,
+            'Content-Type': 'application/zip',
+            'Cache-Control': 'public, max-age=3600', // a given 15-min file never changes
+            'X-GDELT-Stamp': stamp,
+            'Access-Control-Expose-Headers': 'X-GDELT-Stamp',
+          },
+        });
+        ctx.waitUntil(cache.put(zKey, resp.clone()));
+        return resp;
+      } catch (e) {
+        return json({ error: e.message }, 502);
+      }
     }
 
     // ── Quakes: USGS real-time GeoJSON, trimmed + edge-cached ─
