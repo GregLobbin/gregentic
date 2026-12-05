@@ -1,15 +1,15 @@
 {
- "asOf": "2026-11-12",
- "fpe": 18.3,
- "price": 7592.4,
- "eps": 414.89,
+ "asOf": "2026-11-19",
+ "fpe": 17.1,
+ "price": 7175.83,
+ "eps": 419.64,
  "avg5": 19.8,
  "avg10": 19.1,
  "avg15": 17.6,
  "avg20": 16.5,
  "avg25": 16.4,
- "source": "FactSet Earnings Insight, Nov 13, 2026",
- "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_111326.pdf",
+ "source": "FactSet Earnings Insight, Nov 20, 2026",
+ "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026.pdf",
  "lenses": {
   "buffett": {
    "v": 225,
@@ -34,15 +34,15 @@
    "url": "https://www.mitrade.com/insights/news/live-news/article-8-2221560-20261102"
   },
   "trailing": {
-   "v": 25.4,
-   "asOf": "2026-11-12",
-   "price": 7592.4,
+   "v": 22.9,
+   "asOf": "2026-11-19",
+   "price": 7175.83,
    "avg": 16,
    "cheap": 14,
    "rich": 20,
    "unit": "x",
-   "source": "FactSet Earnings Insight (Nov 13, 2026), long-run average about 16x",
-   "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_111326.pdf"
+   "source": "FactSet Earnings Insight (Nov 20, 2026), long-run average about 16x",
+   "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026.pdf"
   }
  }
 }

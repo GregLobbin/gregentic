@@ -1,0 +1,82 @@
+{
+ "month": "2026-12",
+ "days": [
+  {
+   "date": "2026-12-01",
+   "sp500": 7404.2,
+   "y10": 5.06,
+   "y30": 5.41,
+   "bill13": 4.22,
+   "vix": 19.26,
+   "hy": 351,
+   "brent": 94.79,
+   "btc": 59737
+  },
+  {
+   "date": "2026-12-02",
+   "sp500": 7401.26,
+   "y10": 5.07,
+   "y30": 5.42,
+   "bill13": 4.22,
+   "vix": 18.38,
+   "hy": 348,
+   "brent": null,
+   "btc": 59279
+  },
+  {
+   "date": "2026-12-03",
+   "sp500": 7405.98,
+   "y10": 5.08,
+   "y30": 5.42,
+   "bill13": null,
+   "vix": 18.46,
+   "hy": 348,
+   "brent": 92.94,
+   "btc": 52950
+  },
+  {
+   "date": "2026-12-04",
+   "sp500": 7297.07,
+   "y10": null,
+   "y30": null,
+   "bill13": null,
+   "vix": 21.8,
+   "hy": null,
+   "brent": 91.39,
+   "btc": 43878,
+   "unrate": 4.0
+  }
+ ],
+ "notes": [
+  {
+   "date": "2026-12-01",
+   "text": "Gulf shipping attacks lift oil: Brent +4.8% to $94.79; 10-yr +0.13 pts to 5.06%.",
+   "swan": "Wider Gulf war",
+   "source": "https://www.nationthailand.com/news/world/40074157"
+  },
+  {
+   "date": "2026-12-04",
+   "text": "Bitcoin breaks below $50K on quantum-crypto fears, ~−26% in two days to ~$43,900; S&P −1.5%.",
+   "source": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-crashes-below-50k-first-213205600.html"
+  },
+  {
+   "date": "2026-12-04",
+   "text": "Nov payrolls −6,000 vs +86k expected, unemployment 4.0%; Nvidia −7.8% on AI doubts: S&P −1.5%, 10-yr ~5.02%.",
+   "swan": "AI unwind",
+   "source": "https://www.bnnbloomberg.ca/markets/2026/12/04/us-futures-mixed-as-cryptocurrencies-extend-losses-ahead-of-november-jobs-report/"
+  }
+ ],
+ "flags": [],
+ "status": [
+  {
+   "date": "2026-12-05",
+   "state": "on-track",
+   "diagnosis": "Pullback",
+   "valuation": "Rich",
+   "text": "✅ On track — no plan line crossed or close this week. S&P closed Fri at 7,297, 6.7% below its record (buy zone ~7,037).\nMarket type: Pullback — S&P 6.7% below record, credit calm (348bp), unemployment 4.0%; valuation Rich (long-run Rich: CAPE ~38.7, Buffett ~215%; forward ~17.4x vs 19.1x avg).\nBitcoin canary: down ~30% since the Nov 20 report while the S&P is up ~2% — breaking down ahead of stocks; worth watching, not a plan line.\nPlan unchanged: Build — steady.\nhttps://gregentic.com/mhc/"
+  }
+ ],
+ "runs": [
+  "2026-12-05"
+ ]
+}
