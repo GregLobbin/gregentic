@@ -94,12 +94,67 @@
    "date": "2026-12-11",
    "sp500": 7066.17,
    "y10": 4.88,
-   "y30": null,
-   "bill13": null,
+   "y30": 5.26,
+   "bill13": 4.26,
    "vix": 23.31,
-   "hy": null,
+   "hy": 380,
    "brent": 84.77,
    "btc": 47242.56
+  },
+  {
+   "date": "2026-12-14",
+   "sp500": 6984.58,
+   "y10": 4.86,
+   "y30": 5.24,
+   "bill13": 4.28,
+   "vix": 24.61,
+   "hy": 385,
+   "brent": 84.78,
+   "btc": 44237.8
+  },
+  {
+   "date": "2026-12-15",
+   "sp500": 6893.46,
+   "y10": 4.84,
+   "y30": 5.24,
+   "bill13": 4.28,
+   "vix": 25.4,
+   "hy": 391,
+   "brent": 83.17,
+   "btc": 43982.33
+  },
+  {
+   "date": "2026-12-16",
+   "sp500": 6974.08,
+   "y10": 4.9,
+   "y30": 5.3,
+   "bill13": 4.28,
+   "vix": 23.77,
+   "hy": 389,
+   "brent": 86.18,
+   "btc": 44770.85
+  },
+  {
+   "date": "2026-12-17",
+   "sp500": 7196.6,
+   "y10": 4.99,
+   "y30": 5.38,
+   "bill13": null,
+   "vix": 20.38,
+   "hy": 371,
+   "brent": 89.66,
+   "btc": 45696.65
+  },
+  {
+   "date": "2026-12-18",
+   "sp500": 7301.33,
+   "y10": null,
+   "y30": null,
+   "bill13": null,
+   "vix": 17.39,
+   "hy": null,
+   "brent": 90.01,
+   "btc": 46252.2
   }
  ],
  "notes": [
@@ -137,6 +192,24 @@
    "text": "House votes to curb Iran war, Netanyahu ousted: Brent −6% to $84.77, lowest since Aug; S&P +0.3%.",
    "swan": "Wider Gulf war",
    "source": "https://gvwire.com/2026/12/11/us-stocks-end-mostly-higher-and-bonds-gain-as-oil-drops/"
+  },
+  {
+   "date": "2026-12-15",
+   "text": "NY Fed's Williams: further tightening likely next year. S&P −1.3% to 6,893, 10-yr 4.84%.",
+   "swan": "Fed over-tightens",
+   "source": "https://pro.thestreet.com/stock-market-today/williams-sees-some-further-tightening-next-year-as-ai-has-become-a-persistent-inflation-driver"
+  },
+  {
+   "date": "2026-12-17",
+   "text": "Iran hits at least eight tankers in 24 hours, incl. near Hormuz: Brent +4% to $89.66.",
+   "swan": "Wider Gulf war",
+   "source": "https://live.euronext.com/en/financial-news/oil-prices-settle-4-middle-east-tanker-attacks-fan-supply-concerns"
+  },
+  {
+   "date": "2026-12-17",
+   "text": "AI chip rebound: S&P +3.2% to 7,197, Nasdaq +4.1%; 10-yr +0.09 pts to 4.99%.",
+   "swan": "AI unwind",
+   "source": "https://www.bnnbloomberg.ca/markets/2026/12/17/us-futures-poised-to-extend-rally-after-wall-street-posts-its-best-day-in-weeks/"
   }
  ],
  "flags": [
@@ -159,6 +232,61 @@
    "date": "2026-12-11",
    "level": "attention",
    "text": "Risk easing: Brent settled below $85 ($84.77)"
+  },
+  {
+   "date": "2026-12-14",
+   "level": "attention",
+   "text": "Buy zone: S&P closed at 6,984.58, 10.7% below record (line ~7,037), junk spreads 385bp"
+  },
+  {
+   "date": "2026-12-14",
+   "level": "attention",
+   "text": "Risk easing: Brent settled below $85 ($84.78)"
+  },
+  {
+   "date": "2026-12-14",
+   "level": "watch",
+   "text": "Stress close: junk spreads 385bp, 15bp under the 400bp line"
+  },
+  {
+   "date": "2026-12-15",
+   "level": "attention",
+   "text": "Buy zone: S&P closed at 6,893.46, 11.8% below record (line ~7,037), junk spreads 391bp"
+  },
+  {
+   "date": "2026-12-15",
+   "level": "attention",
+   "text": "Risk easing: Brent settled below $85 ($83.17)"
+  },
+  {
+   "date": "2026-12-15",
+   "level": "watch",
+   "text": "Stress close: junk spreads 391bp, 9bp under the 400bp line"
+  },
+  {
+   "date": "2026-12-15",
+   "level": "watch",
+   "text": "Stress close: VIX closed at 25.40, within 5 of the 30 line"
+  },
+  {
+   "date": "2026-12-15",
+   "level": "watch",
+   "text": "Risk easing close: 10-yr at 4.84%, 0.09 pts above the 4.75% line"
+  },
+  {
+   "date": "2026-12-16",
+   "level": "attention",
+   "text": "Buy zone: S&P closed at 6,974.08, 10.8% below record (line ~7,037), junk spreads 389bp"
+  },
+  {
+   "date": "2026-12-16",
+   "level": "watch",
+   "text": "Stress close: junk spreads 389bp, 11bp under the 400bp line"
+  },
+  {
+   "date": "2026-12-16",
+   "level": "watch",
+   "text": "Risk easing close: Brent $86.18, within $4 of the $85 line"
   }
  ],
  "status": [
@@ -175,10 +303,18 @@
    "diagnosis": "Pullback",
    "valuation": "Rich",
    "text": "⚠️ Needs attention — Brent oil settled at $84.77 on Fri Dec 11, below the $85 risk-easing line (House vote to curb the Iran war; Hormuz not yet fully normal).\nClose to lines: S&P 7,066, just 0.4% above the buy zone (~7,037) after Thu's −2.9%; junk spreads hit 376bp (24 under 400); VIX hit 26.2.\nMarket type: Pullback — S&P 9.6% below record, credit calm (376bp), unemployment 4.0%; valuation Rich (long-run Rich: CAPE ~37.5, Buffett ~208%; forward ~16.7x vs 19.1x avg).\nCheaper oil eases inflation risk; the plan is unchanged: Build — steady. The Fed hiked 0.25 pt Dec 9 and signals more. If the buy zone is crossed, rich valuation means gradual, about a third. Your call; the next full report is Dec 20. Reply in Claude if you want an early full report. Not financial advice.\nhttps://gregentic.com/mhc/"
+  },
+  {
+   "date": "2026-12-19",
+   "state": "attention",
+   "diagnosis": "Pullback",
+   "valuation": "Rich",
+   "text": "⚠️ Needs attention — the S&P closed in the buy zone Mon–Wed Dec 14–16 (low 6,893 on Dec 15, 11.8% below record; line ~7,037) with junk spreads under 400bp (peak 391). Brent also dipped below $85 on Dec 14–15.\nSince then the S&P rebounded to 7,301 Fri (6.6% below record), and Brent jumped back to $90 after Iran hit at least eight tankers near Hormuz on Dec 17 (a Hormuz trigger, wrong way). The Fed's Williams signaled more hikes next year.\nMarket type: Pullback — S&P 6.6% below record, credit calm (371bp), unemployment 4.0%; valuation Rich (long-run Rich: CAPE ~39.6, Buffett ~215%; forward ~17.1x vs 19.1x avg).\nThe report's rule moves the call to Deploy on that crossing; with valuation rich and bonds competing (stocks' earnings yield only ~0.8 pts over the 10-yr), the plan's pace is gradual, about a third. Your call; the next full report is Dec 20. Reply in Claude if you want an early full report. Not financial advice.\nhttps://gregentic.com/mhc/"
   }
  ],
  "runs": [
   "2026-12-05",
-  "2026-12-12"
+  "2026-12-12",
+  "2026-12-19"
  ]
 }
