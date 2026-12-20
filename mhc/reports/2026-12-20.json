@@ -1,0 +1,694 @@
+{
+ "date": "2026-12-20",
+ "dataAsOf": "Dec 17–18, 2026",
+ "overall": {
+  "signal": "yellow",
+  "label": "Yellow",
+  "headline": "Stocks dipped into the buy zone, then bounced",
+  "text": "The S&P closed in the buy zone four times, then bounced to 6.6% below its record. Credit (371bp), jobs (4.0%) and the 10-yr (4.98%) stayed inside their lines, so this looks like a sentiment dip. That met the plan's Deploy rule; rich valuations keep it gradual."
+ },
+ "diagnosis": {
+  "label": "Pullback",
+  "signal": "yellow",
+  "text": "A pullback in an expensive market, not a credit or rate problem. The S&P is 6.6% below its record after four closes in the buy zone, while junk spreads (371bp), unemployment (4.0%) and the 10-yr (4.98%) all stayed inside their lines. That crossing met the plan's Deploy rule. Valuation is rich, so the pace is gradual: about a third.",
+  "evidence": [
+   "S&P 6.6% below its Oct 6 record (7,301); in buy zone Dec 14–16",
+   "credit calm (371bp), but weakest borrowers strained",
+   "nerves eased (VIX 17.4, down from a 35.9 peak)",
+   "10-yr 4.98%: under the 5.5% shock line",
+   "Brent ~$90, about flat vs last report: no oil shock",
+   "unemployment 4.0%; Sahm rule −0.03, not triggered",
+   "canary: Bitcoin −26% vs S&P +1.7%, breaking down ahead of stocks",
+   "valuation rich on long-run measures (CAPE ~39.6, Buffett ~214%); forward 17.1x vs 19.1x avg, cheap if forecasts hold"
+  ]
+ },
+ "valuation": {
+  "overall": "Rich",
+  "longrun": "Rich",
+  "forward": "Cheap",
+  "pace": "Valuation is rich overall, so even in the buy zone deploy only gradually — about a third.",
+  "lenses": [
+   {
+    "name": "Buffett indicator",
+    "value": 214,
+    "unit": "%",
+    "avg": 88,
+    "level": "Rich",
+    "note": "213.6% at Dec 18 close (Stockcircle, Q3 GDP)",
+    "link": "https://stockcircle.com/buffett-indicator"
+   },
+   {
+    "name": "CAPE (Shiller P/E)",
+    "value": 39.6,
+    "unit": "x",
+    "avg": 17.3,
+    "level": "Rich",
+    "note": "38.3x on Dec 11 (Shiller data), scaled to Dec 18",
+    "link": "https://www.heygotrade.com/en/news/sp-500-cape-ratio-valuation-2027/"
+   },
+   {
+    "name": "Trailing P/E",
+    "value": 22.9,
+    "unit": "x",
+    "avg": 16,
+    "level": "Rich",
+    "note": "22.6x on Dec 17 (FactSet), scaled to Dec 18",
+    "link": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121826A.pdf"
+   },
+   {
+    "name": "Forward P/E",
+    "value": 17.1,
+    "unit": "x",
+    "avg": 19.1,
+    "level": "Cheap",
+    "note": "16.9x on Dec 17 (FactSet); 20-yr avg 16.5x",
+    "link": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121826A.pdf"
+   }
+  ],
+  "gap": 0.9
+ },
+ "powder": {
+  "score": -1,
+  "label": "Deploy — gradual",
+  "action": "Send new contributions back to the S&P fund. Move about a third of the Bond Plus dry powder into it in 2–3 steps over the next few weeks, sooner if the S&P closes below ~7,037 again.",
+  "note": "Up from Build because the S&P closed 10%+ below its record with junk spreads under 400bp, the last report's Deploy rule, even though today's close reads as a Pullback; pause if spreads close above 400bp or Bitcoin's slide spreads to stocks. Not financial advice."
+ },
+ "snapshot": {
+  "sp500": {
+   "v": 7301.33,
+   "signal": "yellow",
+   "note": "Dec 18; 6.6% below Oct 6 record"
+  },
+  "y10": {
+   "v": 4.98,
+   "signal": "yellow",
+   "note": "Dec 18; just under 5%"
+  },
+  "y30": {
+   "v": 5.38,
+   "signal": "yellow",
+   "note": "Dec 17; down from 5.46%"
+  },
+  "bill13": {
+   "v": 4.28,
+   "signal": "yellow",
+   "note": "Dec 14 auction; ~0.6 pts above CPI"
+  },
+  "brent": {
+   "v": 90.01,
+   "signal": "yellow",
+   "note": "Dec 18; back up on tanker attacks"
+  },
+  "btc": {
+   "v": 46252,
+   "signal": "red",
+   "note": "Dec 18; about 63% below 2025 peak"
+  },
+  "vix": {
+   "v": 17.39,
+   "signal": "green",
+   "note": "Dec 18; calm after 35.9 spike"
+  }
+ },
+ "interim": {
+  "since": "2026-11-20",
+  "regime": {
+   "label": "Turbulent",
+   "signal": "red",
+   "text": "A rough stretch: the VIX hit 35.9 and the S&P twice fell into the buy zone, but credit never crossed 400bp. It tripped the plan's Deploy line without changing the long-term picture."
+  },
+  "ranges": [
+   {
+    "key": "sp500",
+    "label": "S&P 500",
+    "start": 7175.83,
+    "end": 7301.33,
+    "low": 6893.46,
+    "high": 7405.98,
+    "note": "Biggest dip −6.9% from Dec 3 high (Dec 15)"
+   },
+   {
+    "key": "y10",
+    "label": "10-yr yield",
+    "start": 5.07,
+    "end": 4.98,
+    "low": 4.84,
+    "high": 5.08,
+    "note": "Low 4.84% on Dec 15; ended just under 5%"
+   },
+   {
+    "key": "vix",
+    "label": "VIX (fear)",
+    "start": 28.44,
+    "end": 17.39,
+    "low": 17.39,
+    "high": 35.89,
+    "note": "Spiked to 35.9 Nov 20; calmest close Dec 18"
+   },
+   {
+    "key": "hy",
+    "label": "Junk spreads",
+    "start": 347,
+    "end": 371,
+    "low": 347,
+    "high": 391,
+    "note": "Peak 391bp Dec 15, 9bp under the 400bp line"
+   },
+   {
+    "key": "brent",
+    "label": "Brent oil",
+    "start": 91.98,
+    "end": 90.01,
+    "low": 83.17,
+    "high": 95.44,
+    "note": "Dipped under $85 Dec 11–15, then tanker attacks"
+   }
+  ],
+  "events": [
+   {
+    "date": "2026-11-20",
+    "text": "AI-chip rout, Nvidia −14%: S&P −3.7% to 6,910, into the buy zone; VIX 35.9.",
+    "swan": "AI unwind"
+   },
+   {
+    "date": "2026-11-23",
+    "text": "Nvidia reinstates Huang as CEO, stock +31.5%: S&P +4.7%, back above the buy zone.",
+    "swan": "AI unwind"
+   },
+   {
+    "date": "2026-12-09",
+    "text": "Fed hikes 0.25 pt to 4–4.25% and signals more in 2027; S&P flat.",
+    "swan": "Fed over-tightens"
+   },
+   {
+    "date": "2026-12-15",
+    "text": "NY Fed's Williams sees more tightening next year; S&P closes at 6,893, 11.8% below record.",
+    "swan": "Fed over-tightens"
+   },
+   {
+    "date": "2026-12-17",
+    "text": "Iran hits at least eight tankers; Brent +4% to $89.66, while AI rebound lifts S&P 3.2%.",
+    "swan": "Wider Gulf war"
+   }
+  ],
+  "basis": "Built from 20 logged trading days (Nov 20–Dec 18) measured from the Nov 19 snapshot, with the Dec 18 10-yr (4.98%) filled from Advisor Perspectives; Calm/Choppy/Turbulent = worst of VIX peak, biggest S&P dip and junk-spread widening."
+ },
+ "outlook": [
+  {
+   "days": 30,
+   "lean": "Choppy, Fed-driven",
+   "signal": "yellow",
+   "text": "The Jan 26–27 Fed meeting (hike ~82% priced) and AI-stock nerves lead. Another dip toward the buy zone is quite possible."
+  },
+  {
+   "days": 180,
+   "lean": "Sideways, buying window",
+   "signal": "yellow",
+   "text": "Strong profit forecasts are fighting Fed hikes and ~5% yields. Expect a range, with chances to add on dips."
+  },
+  {
+   "days": 365,
+   "lean": "Positive, below average",
+   "signal": "green",
+   "text": "Analysts expect 16% earnings growth in 2027, and post-midterm years have been strong. Rich valuations likely cap the gains."
+  }
+ ],
+ "insights": {
+  "net": {
+   "text": "A buy-zone dip in an expensive market with a hiking Fed. History favors patient buyers, but rich valuations, unwashed sentiment and AI-credit risks argue for small steps.",
+   "confidence": "Medium",
+   "signal": "yellow"
+  },
+  "items": [
+   {
+    "kind": "history",
+    "title": "Most corrections stop short of bears",
+    "signal": "green",
+    "text": "Since WWII, only 12 of 48 S&P corrections became bear markets (Carson). LPL (Nov 30, 2026): when no bear followed, the median gain 12 months after a 10% correction was 17.4%; when one did, the median extra drop was 7.5%. History can't say which this is, and few cases began this expensive.",
+    "links": [
+     {
+      "title": "LPL: Seven takeaways from recent turbulence",
+      "url": "https://www.lpl.com/research/weekly-market-commentary/seven-takeaways-from-recent-market-turbulence.html"
+     },
+     {
+      "title": "Carson Group via Yahoo Finance",
+      "url": "https://finance.yahoo.com/news/corrections-usually-dont-amount-to-much-chart-of-the-week-100044475.html"
+     },
+     {
+      "title": "LPL: year after midterms",
+      "url": "https://www.lpl.com/research/blog/midterm-elections-volatility-creates-opportunity.html"
+     }
+    ]
+   },
+   {
+    "kind": "mood",
+    "title": "Small investors wary; pros still bullish",
+    "signal": "yellow",
+    "text": "Small investors are wary: AAII bears were 40.2% on Dec 16, versus a 31.5% average. CNN's Fear & Greed read 32 (fear) on Dec 17. But pros aren't scared: BofA's December survey found cash at just 3.5% and a net 51% overweight in stocks. That isn't the washed-out fear of big bottoms.",
+    "links": [
+     {
+      "title": "AAII Sentiment Survey",
+      "url": "https://www.aaii.com/sentiment-survey"
+     },
+     {
+      "title": "BofA December FMS (Newsquawk)",
+      "url": "https://www.newsquawk.com/headlines/bofa-global-fund-managers-sentiment-remains-bullish-not-bearish-in-december"
+     },
+     {
+      "title": "Fear & Greed, Dec 17 (Aktiencheck)",
+      "url": "https://aktiencheck.de/artikel/angst-und-gier-index-heute-18-12-2026"
+     }
+    ]
+   },
+   {
+    "kind": "world",
+    "title": "Fed keeps hiking; Gulf flares again",
+    "signal": "yellow",
+    "text": "The Fed hiked to 4–4.25% on Dec 9, and its median forecast points to 4.6% by end-2027; traders price an ~82% chance of a January hike (Kalshi, Dec 18). Iran hit at least eight tankers on Dec 16–17, lifting Brent back to ~$90. A stopgap funds the government to Mar 19.",
+    "links": [
+     {
+      "title": "Fed dot plot, Dec 2026 (investingLive)",
+      "url": "https://investinglive.com/central-banks/fomc-dot-plot-and-economic-projections-for-december-2026/"
+     },
+     {
+      "title": "Al Jazeera: Iran's tanker attacks, Dec 17",
+      "url": "https://aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war"
+     },
+     {
+      "title": "Coinpaper: January hike odds",
+      "url": "https://coinpaper.com/40723/will-the-fed-raise-interest-rates-again-in-january-2027"
+     }
+    ]
+   },
+   {
+    "kind": "risk",
+    "title": "If 2027 earnings hopes crack",
+    "signal": "red",
+    "text": "The forward P/E only looks cheap if 2027 forecasts hold: FactSet's estimate is 16.4% growth, about double the 8.6% ten-year average. AI spending may slow, and the riskiest junk bonds trade at their widest gap to BB bonds in three years (Reuters, Dec 16). If earnings get cut, every lens turns rich.",
+    "links": [
+     {
+      "title": "FactSet: CY2027 earnings preview",
+      "url": "https://insight.factset.com/sp-500-cy-2027-earnings-preview-analysts-expect-earnings-growth-of-16.4"
+     },
+     {
+      "title": "Reuters via Kitco: junk-bond distress",
+      "url": "https://www.kitco.com/news/off-the-wire/2026-12-16/riskiest-us-junk-bonds-signal-mounting-distress-fuel-broader-credit"
+     }
+    ]
+   }
+  ],
+  "note": "Interpretation, not a rule. These insights add context and never change the dry-powder call on their own."
+ },
+ "street": {
+  "consensus": {
+   "equities": "Leaning buy",
+   "treasuries": "Lock in yields",
+   "note": "Morgan Stanley, Goldman and BlackRock favor US stocks into 2027. PIMCO and Vanguard prefer high-quality bonds at today's yields and are cautious on timing."
+  },
+  "houses": [
+   {
+    "firm": "Morgan Stanley",
+    "date": "2026-11-18",
+    "equities": "Max overweight; 8,700 end-2027",
+    "treasuries": "Neutral; yields stay high",
+    "change": "Called 2027 a year to embrace risk and cut cash to underweight after stocks cheapened.",
+    "fit": "green",
+    "fitLabel": "Supports Deploy",
+    "fitNote": "Backs moving dry powder from Bond Plus into the S&P fund.",
+    "link": "https://www.morganstanley.com/insights/articles/stock-market-investment-outlook-2027"
+   },
+   {
+    "firm": "Goldman Sachs",
+    "date": "2026-12-11",
+    "equities": "8,700 end-2027, held through selloff",
+    "treasuries": "Over-tightening Fed is the main risk",
+    "change": "Kept its 8,700 target through a nearly 10% drop, so its expected upside grew.",
+    "fit": "green",
+    "fitLabel": "Supports Deploy",
+    "fitNote": "Its earnings-led upside favors the S&P fund over Bond Plus's yield.",
+    "link": "https://247wallst.com/investing/2026/12/14/goldman-sachs-sees-the-sp-500-rising-23-by-the-end-of-2027/"
+   },
+   {
+    "firm": "BlackRock Investment Institute",
+    "date": "2026-12-14",
+    "equities": "Back to overweight US",
+    "treasuries": "Overweight short-term; neutral long",
+    "change": "Returned to overweight US stocks, saying much of the repricing it expected has happened.",
+    "fit": "green",
+    "fitLabel": "Supports Deploy",
+    "fitNote": "Adding to stocks while holding shorter bonds is close to a gradual deploy.",
+    "link": "https://www.blackrock.com/be/intermediaries/nl/insights/global-weekly-commentary"
+   },
+   {
+    "firm": "Vanguard",
+    "date": "2026-12-15",
+    "equities": "Stay invested, broaden out",
+    "treasuries": "Favors high-quality govt bonds",
+    "change": "Said AI's next phase makes it more careful on timing, and steers new money beyond AI stocks.",
+    "fit": "yellow",
+    "fitLabel": "Mixed",
+    "fitNote": "Supports staying invested, but doesn't argue for leaning hard into the S&P fund.",
+    "link": "https://corporate.vanguard.com/vemo2027"
+   },
+   {
+    "firm": "PIMCO",
+    "date": "2026-12-18",
+    "equities": "Cautious; valuations near highs",
+    "treasuries": "Constructive on duration",
+    "change": "Group CIO Dan Ivascyn urged locking in high yields and trimming stocks that ran up.",
+    "fit": "red",
+    "fitLabel": "Leans Build",
+    "fitNote": "Argues for keeping more in bonds like Bond Plus rather than moving it into stocks.",
+    "link": "https://www.pimco.com/us/en/resources/video-library/media/high-yields-high-quality-positioning-for-2027"
+   }
+  ],
+  "voices": [
+   {
+    "who": "Kevin Warsh, Chair, Federal Reserve",
+    "date": "2026-12-09",
+    "quote": "Inflation, meanwhile, has remained too high.",
+    "context": "At the press conference after the Fed raised rates 0.25 pt to 4–4.25%.",
+    "signal": "red",
+    "link": "https://federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf"
+   },
+   {
+    "who": "John Williams, President, New York Fed",
+    "date": "2026-12-15",
+    "quote": "But inflation is persistently too high, and its risks are tilted to the upside.",
+    "context": "Six days after the hike, signaling more tightening is likely in 2027.",
+    "signal": "red",
+    "link": "https://newyorkfed.org/newsevents/speeches/2026/wil261215"
+   }
+  ],
+  "note": "These views are context, not a vote. Wall Street is often wrong together, and these views never change the dry-powder call on their own."
+ },
+ "macro": [
+  {
+   "name": "AI & tech stocks",
+   "signal": "yellow",
+   "note": "Nvidia is still about 42% below its October record, but chips led a 4.4% two-day S&P rebound Dec 16–17."
+  },
+  {
+   "name": "Inflation & Fed",
+   "signal": "red",
+   "note": "November CPI held at 3.7% (core 2.9%); the Fed hiked Dec 9 and a January hike is ~82% priced."
+  },
+  {
+   "name": "Oil & Middle East",
+   "signal": "yellow",
+   "note": "Brent fell under $85 in mid-December, then rebounded to ~$90 as Iran hit at least eight tankers."
+  },
+  {
+   "name": "Labor market",
+   "signal": "yellow",
+   "note": "November payrolls fell 6,000 and earlier months were revised down, though unemployment dipped to 4.0%."
+  },
+  {
+   "name": "Credit",
+   "signal": "yellow",
+   "note": "Junk spreads peaked at 391bp, just under stress; the weakest CCC bonds show the most strain in three years."
+  },
+  {
+   "name": "Crypto sentiment",
+   "signal": "red",
+   "note": "Bitcoin fell 26% since the last report to about $46K, falling well ahead of stocks."
+  }
+ ],
+ "pullback": {
+  "ath": 7818.93,
+  "level": 7301.33,
+  "note": "The S&P is 6.6% below its Oct 6 record after closing in the buy zone (~7,037) on Nov 20 and Dec 14–16. A 20% pullback (~6,255) is the major-opportunity zone."
+ },
+ "board": [
+  {
+   "indicator": "S&P 500 level",
+   "latest": "7,301 (−6.6% from record)",
+   "change": "+1.7% (from 7,176); low 6,893 Dec 15",
+   "signal": "yellow",
+   "link": "https://fred.stlouisfed.org/series/SP500"
+  },
+  {
+   "indicator": "Forward P/E",
+   "latest": "16.9x on Dec 17 (≈17.1x at Dec 18 close) vs 19.1x 10-yr avg, 16.5x 20-yr",
+   "change": "Down from ≈17.4x",
+   "signal": "green",
+   "link": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121826A.pdf"
+  },
+  {
+   "indicator": "Trailing P/E",
+   "latest": "≈22.9x vs ~16x long-run",
+   "change": "Down from ≈24.8x",
+   "signal": "red",
+   "link": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121826A.pdf"
+  },
+  {
+   "indicator": "CAPE (Shiller P/E)",
+   "latest": "≈39.6x vs 17.3x long-run avg",
+   "change": "Up from ≈38.0x",
+   "signal": "red",
+   "link": "https://www.multpl.com/shiller-pe"
+  },
+  {
+   "indicator": "Buffett indicator",
+   "latest": "≈214% vs 88% long-run avg",
+   "change": "Up from ≈211%",
+   "signal": "red",
+   "link": "https://stockcircle.com/buffett-indicator"
+  },
+  {
+   "indicator": "Earnings yield vs 10-yr",
+   "latest": "5.8% vs 4.98%: gap 0.9 pts",
+   "change": "Up from 0.7 pts; bonds still compete",
+   "signal": "red",
+   "link": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "indicator": "Earnings estimates",
+   "latest": "Q4 growth +29.1% expected; 2027 +16.4%",
+   "change": "Forward EPS +5.4% since Sep 30",
+   "signal": "green",
+   "link": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121826A.pdf"
+  },
+  {
+   "indicator": "10-yr / 30-yr Treasury",
+   "latest": "4.98% / 5.38%",
+   "change": "−0.09 pts / −0.08 pts",
+   "signal": "yellow",
+   "link": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "indicator": "13-wk T-bill vs CPI",
+   "latest": "4.28% vs 3.7%",
+   "change": "+0.13 pts; cash beats inflation by ~0.6 pts",
+   "signal": "yellow",
+   "link": "https://fred.stlouisfed.org/series/DTB3"
+  },
+  {
+   "indicator": "CPI (headline / core)",
+   "latest": "3.7% / 2.9% a year (November)",
+   "change": "Monthly −0.1% / +0.2%, cooler than October",
+   "signal": "yellow",
+   "link": "https://fred.stlouisfed.org/series/CPIAUCSL"
+  },
+  {
+   "indicator": "High-yield / CCC spread",
+   "latest": "371bp / CCC–BB gap 1,150bp",
+   "change": "HY +24bp; peaked at 391bp Dec 15",
+   "signal": "yellow",
+   "link": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
+  },
+  {
+   "indicator": "Payrolls / unemployment",
+   "latest": "−6K / 4.0%",
+   "change": "From +165K / 4.1% (Oct revised to +144K)",
+   "signal": "yellow",
+   "link": "https://fred.stlouisfed.org/series/UNRATE"
+  },
+  {
+   "indicator": "Sahm rule",
+   "latest": "−0.03 (November)",
+   "change": "Not triggered",
+   "signal": "green",
+   "link": "https://fred.stlouisfed.org/series/SAHMREALTIME"
+  },
+  {
+   "indicator": "Fed funds / odds",
+   "latest": "4.00–4.25%; Jan 27 hike ~82%",
+   "change": "+0.25 pts on Dec 9",
+   "signal": "red",
+   "link": "https://fred.stlouisfed.org/series/DFF"
+  },
+  {
+   "indicator": "Brent crude",
+   "latest": "$90.01",
+   "change": "−$1.97 (from $91.98); low $83.17 Dec 15",
+   "signal": "yellow",
+   "link": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+  },
+  {
+   "indicator": "Breadth",
+   "latest": "~48% of S&P stocks above 200-day (Dec 17)",
+   "change": "Better; all 11 sectors joined the rebound",
+   "signal": "yellow"
+  },
+  {
+   "indicator": "VIX",
+   "latest": "17.4",
+   "change": "−11.0 (from 28.4); peak 35.9 Nov 20",
+   "signal": "green",
+   "link": "https://fred.stlouisfed.org/series/VIXCLS"
+  },
+  {
+   "indicator": "Bitcoin",
+   "latest": "≈$46.3K",
+   "change": "−26% (from $62.5K)",
+   "signal": "red",
+   "link": "https://fred.stlouisfed.org/series/CBBTCUSD"
+  }
+ ],
+ "triggers": {
+  "red": [
+   "Junk spreads close above ~400bp: pause deploying",
+   "Fed hikes 0.50 pts, or 10-yr rises above 5.5%",
+   "Unemployment at 4.5%+ or Sahm rule near 0.5"
+  ],
+  "green": [
+   "S&P closes below ~7,037 (−10%) with junk spreads under 400bp: next step",
+   "Fed signals hikes are done; 10-yr falls below ~4.75%",
+   "Hormuz fully reopens; Brent holds below $85"
+  ]
+ },
+ "lines": {
+  "buyZone": 10,
+  "majorZone": 20,
+  "hyStress": 400,
+  "y10High": 5.5,
+  "y10Low": 4.75,
+  "vixStress": 30,
+  "brentLow": 85,
+  "unrate": 4.5
+ },
+ "swans": [
+  "AI unwind: AI spending cuts spread into hyperscaler debt and credit",
+  "Wider Gulf war: Hormuz tanker attacks cut oil flows again",
+  "Fed over-tightens: more 2027 hikes push the 10-yr toward 6%"
+ ],
+ "sources": [
+  {
+   "title": "La Nación (AP) – How major US stock indexes fared, Dec 18, 2026",
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12182026-nid18122026/"
+  },
+  {
+   "title": "Stock Analysis – S&P 500's biggest two-day gain since April 2025",
+   "url": "https://stockanalysis.com/news/sp-500-biggest-two-day-gain-week-reversal/"
+  },
+  {
+   "title": "FactSet – Earnings Insight, Dec 18, 2026",
+   "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121826A.pdf"
+  },
+  {
+   "title": "FactSet – CY2027 earnings preview",
+   "url": "https://insight.factset.com/sp-500-cy-2027-earnings-preview-analysts-expect-earnings-growth-of-16.4"
+  },
+  {
+   "title": "Stockcircle – Buffett indicator (Dec 19, 2026)",
+   "url": "https://stockcircle.com/buffett-indicator"
+  },
+  {
+   "title": "Gotrade – S&P 500 CAPE at 38.3 (Dec 11 reading)",
+   "url": "https://www.heygotrade.com/en/news/sp-500-cape-ratio-valuation-2027/"
+  },
+  {
+   "title": "Advisor Perspectives – Treasury yields snapshot, Dec 18, 2026",
+   "url": "https://www.advisorperspectives.com/dshort/updates/2026/12/18/treasury-yields-snapshot-december-18-2026"
+  },
+  {
+   "title": "Newsquawk – 3-month bill auction, Dec 14, 2026",
+   "url": "https://www.newsquawk.com/headlines/us-sells-6-month-bills-at-high-rate-4435-bc-276x-sells-3-month-bills-at-high-rate-4280-bc-272x"
+  },
+  {
+   "title": "Stock Analysis – November CPI holds at 3.7%",
+   "url": "https://stockanalysis.com/news/cpi-inflation-november-2026/"
+  },
+  {
+   "title": "Fox Business – US economy shed 6,000 jobs in November",
+   "url": "https://www.foxbusiness.com/economy/us-jobs-report-november-2026"
+  },
+  {
+   "title": "FRED – High-yield spread",
+   "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
+  },
+  {
+   "title": "FRED – Real-time Sahm rule",
+   "url": "https://fred.stlouisfed.org/series/SAHMREALTIME"
+  },
+  {
+   "title": "Reuters via Kitco – Riskiest junk bonds signal mounting distress",
+   "url": "https://www.kitco.com/news/off-the-wire/2026-12-16/riskiest-us-junk-bonds-signal-mounting-distress-fuel-broader-credit"
+  },
+  {
+   "title": "Fortune – Price of Bitcoin, Dec 18, 2026",
+   "url": "https://fortune.com/article/price-of-bitcoin-12-18-2026/"
+  },
+  {
+   "title": "Coinpaper – January 2027 Fed hike odds",
+   "url": "https://coinpaper.com/40723/will-the-fed-raise-interest-rates-again-in-january-2027"
+  },
+  {
+   "title": "investingLive – FOMC dot plot, Dec 2026",
+   "url": "https://investinglive.com/central-banks/fomc-dot-plot-and-economic-projections-for-december-2026/"
+  },
+  {
+   "title": "Al Jazeera – Iran attacks most tankers in a single day",
+   "url": "https://aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war"
+  },
+  {
+   "title": "Al Jazeera – House votes to end war on Iran",
+   "url": "https://aljazeera.com/news/2026/12/11/us-house-votes-again-to-end-war-on-iran-with-support-of-four-republicans"
+  },
+  {
+   "title": "The Daily Record – Congress avoids shutdown",
+   "url": "https://thedailyrecord.com/2026/12/14/congress-avoids-shutdown-stopgap-funding-march/"
+  },
+  {
+   "title": "Morgan Stanley – 2027 outlook",
+   "url": "https://www.morganstanley.com/insights/articles/stock-market-investment-outlook-2027"
+  },
+  {
+   "title": "24/7 Wall St – Goldman sees S&P 500 at 8,700",
+   "url": "https://247wallst.com/investing/2026/12/14/goldman-sachs-sees-the-sp-500-rising-23-by-the-end-of-2027/"
+  },
+  {
+   "title": "BlackRock – Weekly commentary, Dec 14, 2026",
+   "url": "https://www.blackrock.com/be/intermediaries/nl/insights/global-weekly-commentary"
+  },
+  {
+   "title": "Vanguard – 2027 economic and market outlook",
+   "url": "https://corporate.vanguard.com/vemo2027"
+  },
+  {
+   "title": "PIMCO – High yields, high quality: positioning for 2027",
+   "url": "https://www.pimco.com/us/en/resources/video-library/media/high-yields-high-quality-positioning-for-2027"
+  },
+  {
+   "title": "Federal Reserve – Warsh press conference, Dec 9, 2026",
+   "url": "https://federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf"
+  },
+  {
+   "title": "New York Fed – Williams, Dec 15, 2026",
+   "url": "https://newyorkfed.org/newsevents/speeches/2026/wil261215"
+  },
+  {
+   "title": "LPL – Seven takeaways from recent market turbulence",
+   "url": "https://www.lpl.com/research/weekly-market-commentary/seven-takeaways-from-recent-market-turbulence.html"
+  },
+  {
+   "title": "AAII Investor Sentiment Survey",
+   "url": "https://www.aaii.com/sentiment-survey"
+  },
+  {
+   "title": "Newsquawk – BofA December Fund Manager Survey",
+   "url": "https://www.newsquawk.com/headlines/bofa-global-fund-managers-sentiment-remains-bullish-not-bearish-in-december"
+  }
+ ]
+}

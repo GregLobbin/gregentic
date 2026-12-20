@@ -12,15 +12,15 @@
  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121826A.pdf",
  "lenses": {
   "buffett": {
-   "v": 225,
-   "asOf": "2026-09-30",
-   "price": 7651.54,
+   "v": 213.6,
+   "asOf": "2026-12-18",
+   "price": 7301.33,
    "avg": 88,
    "cheap": 75,
    "rich": 120,
    "unit": "%",
-   "source": "Statista (Q3 2026 reading); bands are Buffett's own: 75–90% reasonable, over 120% overvalued",
-   "url": "https://www.statista.com/chart/21972/market-capitalization-to-gdp-ratio/"
+   "source": "Stockcircle Buffett indicator (FT Wilshire 5000 ÷ Q3 2026 GDP), Dec 18 close; bands are Buffett's own: 75–90% reasonable, over 120% overvalued",
+   "url": "https://stockcircle.com/buffett-indicator"
   },
   "cape": {
    "v": 38.3,
