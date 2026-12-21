@@ -303,6 +303,38 @@ td .chip{font-size:12px;padding:1px 7px}
 
 .foot{font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
 .msg{padding:30px 14px;text-align:center;color:var(--dim);border:1px dashed var(--border)}
+
+/* ── PDF / print: the report as published, no live layer, light paper palette ── */
+.pdfbtn{font-family:var(--mono);font-size:13px;letter-spacing:1px;border:1px solid var(--accent);color:var(--accent);background:none;padding:6px 12px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.pdfhead{display:none}
+.pdfbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 4px}
+body.pdf,body.pdf #hdr{--bg:#ffffff;--bg2:#f4f6f9;--bg3:#eef1f5;--border:#c9d3de;--accent:#0b6e8a;--accent2:#14803c;--text:#111a24;--dim:#33414f;--muted:#5b6b7b;--green:#1e8a4c;--yellow:#b7790d;--red:#c0392b}
+body.pdf #hdr,body.pdf .overlay,body.pdf .rptdiv,body.pdf .pdfbar,body.pdf .foot{display:none!important}
+body.pdf .pdfhead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--accent);padding-bottom:6px;margin-bottom:14px;font-family:var(--mono);font-size:12px;letter-spacing:1px;color:var(--muted)}
+body.pdf .pdfhead b{color:var(--accent);font-size:15px;letter-spacing:3px}
+body.pdf .pdffoot{display:block!important;margin-top:18px;font-size:11px;color:var(--muted);border-top:1px solid var(--border);padding-top:8px}
+body.pdf .plrow,body.pdf tr,body.pdf .ins-item,body.pdf .w,body.pdf .tile,body.pdf .frow,body.pdf .rrow,body.pdf .dev li{break-inside:avoid}
+body.pdf .voices{display:block}body.pdf .voice{margin-bottom:10px;break-inside:avoid}
+body.pdf .src{columns:1}
+body.pdf .pdfdet{display:block;margin-top:18px}
+body.pdf .blk,body.pdf .dbody,body.pdf .pdfdet,body.pdf #app{display:block}
+body.pdf .blk>*+*,body.pdf .dbody>*+*{margin-top:12px}
+body.pdf #app>*+*{margin-top:20px}
+body.pdf .hero,body.pdf .diag{break-inside:avoid}
+body.pdf .sh{break-after:avoid}
+body.pdf .wrap{max-width:none;padding:0}
+.pdffoot{display:none}
+@media print{
+  :root{--bg:#ffffff;--bg2:#f4f6f9;--bg3:#eef1f5;--border:#c9d3de;--accent:#0b6e8a;--accent2:#14803c;--text:#111a24;--dim:#33414f;--muted:#5b6b7b;--green:#1e8a4c;--yellow:#b7790d;--red:#c0392b}
+  #hdr,.overlay,.rptdiv,.pdfbar,.foot{display:none!important}
+  .pdfhead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--accent);padding-bottom:6px;margin-bottom:14px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .pdffoot{display:block;margin-top:18px;font-size:11px;color:var(--muted)}
+  .plrow,tr,.ins-item,.w,.tile,.frow,.rrow{break-inside:avoid}
+  .voices{display:block}.voice{margin-bottom:10px;break-inside:avoid}
+  .src{columns:1}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@page{size:Letter;margin:14mm 12mm}
 </style>
 </head>
 <body>
@@ -780,6 +812,13 @@ function render(r){
   if(r.revision?.n){const rv=el('div','revnote');rv.append(el('b',null,`Rev ${r.revision.n} · issued ${fmtDate(r.revision.issued)}. `),document.createTextNode(r.revision.note||''));app.append(rv)}
   else{const nr=LIST.find(x=>x.date===r.date&&x.rev);if(nr){const rv=el('div','revnote');rv.append(el('b',null,'Original version. '),document.createTextNode(`A revised version (Rev ${nr.rev}) adds new sections; pick it from the menu.`));app.append(rv)}}
 
+  {const ph=el('div','pdfhead');ph.append(el('b',null,'GREGENTIC'),el('span',null,'Market Health Check · '+fmtMonth(r.date)+' report'+(r.revision?.n?' · Rev '+r.revision.n:'')+' · as published'));app.insertBefore(ph,app.firstChild)}
+  {const ent=LIST.find(x=>KEY(x)===r._key);const bar=el('div','pdfbar');
+    const a=el('a','pdfbtn','⤓ Download PDF');
+    if(ent?.pdf){a.href='reports/'+r._key+'.pdf';a.download='Gregentic-MHC-'+r._key+'.pdf'}
+    else{a.href='#';a.title='Opens your browser’s print dialog; choose Save as PDF';a.onclick=e=>{e.preventDefault();window.print()}}
+    bar.append(a,el('span','lbl','The report as published, without the live overlay.'));app.append(bar)}
+
   // 1. Bottom line
   const hero=el('section','card hero '+(r.overall?.signal||''));
   const k=el('div','kick');k.append(el('span','chip '+(r.overall?.signal||''),r.overall?.label||''),el('span','lbl','Market Health Check · '+fmtMonth(r.date)));
@@ -888,9 +927,13 @@ function render(r){
   if(r.sources?.length){const d=el('div');d.append(el('h3',null,'Sources'));const u2=el('ol','src');r.sources.forEach(s=>{const li=el('li');li.append(link(s.title,s.url));u2.append(li)});d.append(u2);db.append(d)}
   det.append(db);app.append(det);
 
+  {const pf=el('div','pdffoot',`Gregentic Market Health Check · ${fmtMonth(r.date)} report${r.revision?.n?' · Rev '+r.revision.n:''} · data as of ${r.dataAsOf||fmtDate(r.date)} · gregentic.com/mhc/#${r._key}. A data read, not financial advice.`);app.append(pf)}
+  if(PDF){document.querySelectorAll('#app details:not(.ovdet)').forEach(d=>{const dv=el('div',d.className+' pdfdet');const sm=d.querySelector(':scope>summary');if(sm){const h=el('div','sh');h.append(el('span',null,(sm.querySelector('span')||sm).textContent.trim()));dv.append(h)}[...d.childNodes].forEach(n=>{if(n!==sm)dv.append(n)});d.replaceWith(dv)});try{renderTiles()}catch(_){}const rb=document.getElementById('ruler');if(rb&&cur?.pullback)rb.replaceChildren(ruler(cur.pullback,rb.clientWidth||700,null));window.__mhcReady=true;return}
   renderTiles();renderLiveLayer();
 }
 
+const PDF=new URLSearchParams(location.search).has('pdf');if(PDF)document.body.classList.add('pdf');
+window.addEventListener('beforeprint',()=>document.querySelectorAll('#app details:not(.ovdet)').forEach(d=>d.open=true));
 let LIST=[];
 const KEY=x=>x.id||x.date;
 async function getReport(k){const r=await fetch(`reports/${k}.json`,{cache:'no-cache'});if(!r.ok)throw 0;const j=await r.json();j._key=k;return j}
@@ -904,10 +947,10 @@ async function loadReport(date){
   }catch(e){document.getElementById('app').replaceChildren(el('div','msg','Report '+date+' could not be loaded.'))}
 }
 const LIVE_MS=5*60*1000;
-setInterval(()=>{if(document.visibilityState==='visible')loadLive()},LIVE_MS);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-liveAt>LIVE_MS)loadLive()});
+setInterval(()=>{if(!PDF&&document.visibilityState==='visible')loadLive()},LIVE_MS);
+document.addEventListener('visibilitychange',()=>{if(!PDF&&document.visibilityState==='visible'&&Date.now()-liveAt>LIVE_MS)loadLive()});
 (async()=>{
-  loadLive();
+  if(!PDF)loadLive();
   const pick=document.getElementById('pick');
   try{
     const r=await fetch('reports/index.json',{cache:'no-cache'});const idx=await r.json();
