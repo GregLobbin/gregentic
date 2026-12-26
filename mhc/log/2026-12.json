@@ -139,7 +139,7 @@
    "sp500": 7196.6,
    "y10": 4.99,
    "y30": 5.38,
-   "bill13": null,
+   "bill13": 4.29,
    "vix": 20.38,
    "hy": 371,
    "brent": 89.66,
@@ -148,13 +148,57 @@
   {
    "date": "2026-12-18",
    "sp500": 7301.33,
+   "y10": 4.98,
+   "y30": 5.37,
+   "bill13": 4.3,
+   "vix": 17.39,
+   "hy": 365,
+   "brent": 90.01,
+   "btc": 46252.2
+  },
+  {
+   "date": "2026-12-21",
+   "sp500": 7349.16,
+   "y10": 5.02,
+   "y30": 5.41,
+   "bill13": 4.34,
+   "vix": 17.0,
+   "hy": 357,
+   "brent": null,
+   "btc": 47976.41
+  },
+  {
+   "date": "2026-12-22",
+   "sp500": 7318.07,
+   "y10": 5.02,
+   "y30": 5.41,
+   "bill13": 4.34,
+   "vix": 17.35,
+   "hy": 358,
+   "brent": 93.9,
+   "btc": 47002.85
+  },
+  {
+   "date": "2026-12-23",
+   "sp500": 7378.44,
    "y10": null,
    "y30": null,
    "bill13": null,
-   "vix": 17.39,
+   "vix": 15.68,
+   "hy": 355,
+   "brent": 90.65,
+   "btc": 49181.35
+  },
+  {
+   "date": "2026-12-24",
+   "sp500": 7430.93,
+   "y10": null,
+   "y30": null,
+   "bill13": null,
+   "vix": 14.83,
    "hy": null,
-   "brent": 90.01,
-   "btc": 46252.2
+   "brent": null,
+   "btc": 49873.28
   }
  ],
  "notes": [
@@ -210,6 +254,23 @@
    "text": "AI chip rebound: S&P +3.2% to 7,197, Nasdaq +4.1%; 10-yr +0.09 pts to 4.99%.",
    "swan": "AI unwind",
    "source": "https://www.bnnbloomberg.ca/markets/2026/12/17/us-futures-poised-to-extend-rally-after-wall-street-posts-its-best-day-in-weeks/"
+  },
+  {
+   "date": "2026-12-22",
+   "text": "Iran's tanker strikes reach Iraq's Basra port: Brent +3.7% to $93.90.",
+   "swan": "Wider Gulf war",
+   "source": "https://kalkine.ca/news/mining/what-pushed-oil-up-37-as-tanker-strikes-reached-iraqs-basra-port-and-brent-ended-at-9390-usd"
+  },
+  {
+   "date": "2026-12-23",
+   "text": "Trump rules out immediate Iran strike: Brent −3.5% to $90.65; Nov core PCE 3.4% y/y, a 3-year high.",
+   "swan": "Wider Gulf war",
+   "source": "https://live.euronext.com/en/financial-news/oil-prices-settle-3-lower-after-trump-rules-out-immediate-military-action-against"
+  },
+  {
+   "date": "2026-12-24",
+   "text": "US and China extend trade truce six months to July 10, 2027: S&P +0.7% to 7,431, VIX 14.8.",
+   "source": "https://kalkine.com/news/general-news/why-did-the-sp-500-rise-071-to-743093-in-the-christmas-eve-half-day-session"
   }
  ],
  "flags": [
@@ -310,11 +371,19 @@
    "diagnosis": "Pullback",
    "valuation": "Rich",
    "text": "⚠️ Needs attention — the S&P closed in the buy zone Mon–Wed Dec 14–16 (low 6,893 on Dec 15, 11.8% below record; line ~7,037) with junk spreads under 400bp (peak 391). Brent also dipped below $85 on Dec 14–15.\nSince then the S&P rebounded to 7,301 Fri (6.6% below record), and Brent jumped back to $90 after Iran hit at least eight tankers near Hormuz on Dec 17 (a Hormuz trigger, wrong way). The Fed's Williams signaled more hikes next year.\nMarket type: Pullback — S&P 6.6% below record, credit calm (371bp), unemployment 4.0%; valuation Rich (long-run Rich: CAPE ~39.6, Buffett ~215%; forward ~17.1x vs 19.1x avg).\nThe report's rule moves the call to Deploy on that crossing; with valuation rich and bonds competing (stocks' earnings yield only ~0.8 pts over the 10-yr), the plan's pace is gradual, about a third. Your call; the next full report is Dec 20. Reply in Claude if you want an early full report. Not financial advice.\nhttps://gregentic.com/mhc/"
+  },
+  {
+   "date": "2026-12-26",
+   "state": "on-track",
+   "diagnosis": "Calm market",
+   "valuation": "Rich",
+   "text": "✅ On track — no plan line crossed or close this week. S&P closed Thu Dec 24 at 7,431, 5.0% below its record (buy zone ~7,037).\nMarket type: Calm market — S&P 4.96% below record, credit calm (355bp), unemployment 4.0%; valuation Rich (long-run Rich: CAPE ~40.3, Buffett ~217%; forward ~17.5x vs 19.1x avg).\nBonds still compete (stocks' earnings yield ~0.7 pts over the 10-yr at 5.02%); core inflation hit a 3-year high, keeping a January Fed hike in play. Bitcoin in step (+8% vs S&P +2% since Dec 20).\nPlan unchanged: Deploy — gradual.\nhttps://gregentic.com/mhc/"
   }
  ],
  "runs": [
   "2026-12-05",
   "2026-12-12",
-  "2026-12-19"
+  "2026-12-19",
+  "2026-12-26"
  ]
 }
